@@ -1,0 +1,222 @@
+{
+  "handlers": [
+    {
+      "event": "PreToolUse",
+      "matcher_in": "Bash",
+      "matcher_out": "Bash",
+      "mode": "plugin",
+      "timeout": 5,
+      "dropped_tools": []
+    },
+    {
+      "event": "PreToolUse",
+      "matcher_in": "Write",
+      "matcher_out": "Write",
+      "mode": "plugin",
+      "timeout": 10,
+      "dropped_tools": []
+    },
+    {
+      "event": "PreToolUse",
+      "matcher_in": "Edit|Write",
+      "matcher_out": "Edit|Write",
+      "mode": "plugin",
+      "timeout": 10,
+      "dropped_tools": []
+    },
+    {
+      "event": "PreToolUse",
+      "matcher_in": ".*",
+      "matcher_out": null,
+      "mode": "plugin",
+      "timeout": 10,
+      "dropped_tools": []
+    },
+    {
+      "event": "PreToolUse",
+      "matcher_in": "Bash|PowerShell|Write|Edit|MultiEdit",
+      "matcher_out": "Bash|Write|Edit|MultiEdit",
+      "mode": "plugin",
+      "timeout": 10,
+      "dropped_tools": [
+        "PowerShell"
+      ]
+    },
+    {
+      "event": "PreToolUse",
+      "matcher_in": "Write|Edit|MultiEdit",
+      "matcher_out": "Write|Edit|MultiEdit",
+      "mode": "plugin",
+      "timeout": 5,
+      "dropped_tools": []
+    },
+    {
+      "event": "PreToolUse",
+      "matcher_in": "^mcp__",
+      "matcher_out": "^mcp__",
+      "mode": "plugin",
+      "timeout": 10,
+      "dropped_tools": []
+    },
+    {
+      "event": "PreToolUse",
+      "matcher_in": "Edit|Write|MultiEdit|NotebookEdit",
+      "matcher_out": "Edit|Write|MultiEdit|NotebookEdit",
+      "mode": "plugin",
+      "timeout": 5,
+      "dropped_tools": []
+    },
+    {
+      "event": "PreToolUse",
+      "matcher_in": ".*",
+      "matcher_out": null,
+      "mode": "plugin",
+      "timeout": 10,
+      "dropped_tools": []
+    },
+    {
+      "event": "UserPromptSubmit",
+      "matcher_in": null,
+      "matcher_out": null,
+      "mode": "plugin",
+      "timeout": 10,
+      "dropped_tools": []
+    },
+    {
+      "event": "UserPromptSubmit",
+      "matcher_in": null,
+      "matcher_out": null,
+      "mode": "plugin",
+      "timeout": 10,
+      "dropped_tools": []
+    },
+    {
+      "event": "SessionStart",
+      "matcher_in": ".*",
+      "matcher_out": null,
+      "mode": "plugin",
+      "timeout": 5,
+      "dropped_tools": []
+    },
+    {
+      "event": "SessionStart",
+      "matcher_in": ".*",
+      "matcher_out": null,
+      "mode": "plugin",
+      "timeout": 10,
+      "dropped_tools": []
+    },
+    {
+      "event": "PostToolUse",
+      "matcher_in": ".*",
+      "matcher_out": null,
+      "mode": "direct",
+      "timeout": 10,
+      "dropped_tools": []
+    },
+    {
+      "event": "PostToolUse",
+      "matcher_in": ".*",
+      "matcher_out": null,
+      "mode": "direct",
+      "timeout": 10,
+      "dropped_tools": []
+    },
+    {
+      "event": "PostToolUseFailure",
+      "matcher_in": "^mcp__",
+      "matcher_out": "^mcp__",
+      "mode": "plugin",
+      "timeout": 10,
+      "dropped_tools": []
+    },
+    {
+      "event": "PostToolUseFailure",
+      "matcher_in": "Skill",
+      "matcher_out": "Skill",
+      "mode": "plugin",
+      "timeout": 10,
+      "dropped_tools": []
+    },
+    {
+      "event": "Stop",
+      "matcher_in": ".*",
+      "matcher_out": null,
+      "mode": "lifecycle",
+      "timeout": 10,
+      "dropped_tools": []
+    },
+    {
+      "event": "Stop",
+      "matcher_in": ".*",
+      "matcher_out": null,
+      "mode": "lifecycle",
+      "timeout": 5,
+      "dropped_tools": []
+    },
+    {
+      "event": "Stop",
+      "matcher_in": ".*",
+      "matcher_out": null,
+      "mode": "lifecycle",
+      "timeout": 10,
+      "dropped_tools": []
+    },
+    {
+      "event": "Stop",
+      "matcher_in": ".*",
+      "matcher_out": null,
+      "mode": "lifecycle",
+      "timeout": 5,
+      "dropped_tools": []
+    },
+    {
+      "event": "Stop",
+      "matcher_in": ".*",
+      "matcher_out": null,
+      "mode": "lifecycle",
+      "timeout": 10,
+      "dropped_tools": []
+    },
+    {
+      "event": "Stop",
+      "matcher_in": ".*",
+      "matcher_out": null,
+      "mode": "lifecycle",
+      "timeout": 10,
+      "dropped_tools": []
+    },
+    {
+      "event": "Stop",
+      "matcher_in": ".*",
+      "matcher_out": null,
+      "mode": "lifecycle",
+      "timeout": 10,
+      "dropped_tools": []
+    },
+    {
+      "event": "Stop",
+      "matcher_in": ".*",
+      "matcher_out": null,
+      "mode": "lifecycle",
+      "timeout": 10,
+      "dropped_tools": []
+    }
+  ],
+  "dropped": [
+    {
+      "event": "PreToolUse",
+      "reason": "PowerShell no existe en ZCode"
+    },
+    {
+      "event": "PreCompact",
+      "reason": "el evento PreCompact no existe en ZCode",
+      "command": "node -e \"const p=require('path');const r=(function(){var p=require('path'),f=require('fs'),o=require('os');var e=process"
+    },
+    {
+      "event": "SessionEnd",
+      "reason": "el evento SessionEnd no existe en ZCode",
+      "command": "node -e \"const p=require('path');const r=(function(){var p=require('path'),f=require('fs'),o=require('os');var e=process"
+    }
+  ]
+}

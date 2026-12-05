@@ -1,0 +1,23 @@
+# Area de trabajo del build: se regenera, no se versiona.
+dist/
+
+# Configuracion local de la maquina (contiene rutas absolutas).
+profiles/paths.local.yaml
+
+# Artefactos de sesiones.
+.tours/
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# Sistema
+.DS_Store
+Thumbs.db
+
+# Editores
+.idea/
+.vscode/
+*.swp

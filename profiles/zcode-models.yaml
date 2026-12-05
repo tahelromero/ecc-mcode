@@ -1,0 +1,19 @@
+# Modelos de ZCode para los subagentes portados de ECC.
+#
+# El runtime de ZCode espera el formato <providerId>/<modelId>. El providerId
+# y los modelId de abajo son los de la cuenta de Z.ai activa en esta maquina
+# (se pueden confirmar en ~/.zcode/v2/provider_config.json y en la tabla
+# model_usage de ~/.zcode/cli/db/db.sqlite).
+#
+# Los tres niveles de ECC se mapean a los tres modelos que el plan ofrece:
+#
+#   opus    -> el mas potente   (4 agentes de ECC)
+#   sonnet  -> el intermedio    (62 agentes de ECC)
+#   haiku   -> el mas rapido    (6 agentes de ECC)
+#
+# Editar estas tres lineas es lo unico que hace falta para reajustar el mapeo.
+provider: account:zai-start-plan
+levels:
+  opus: glm-5.4
+  sonnet: GLM-5.3-Flash
+  haiku: GLM-4.7-Flash

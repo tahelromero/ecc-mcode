@@ -1,0 +1,278 @@
+{
+  "hooks": {
+    "enabled": true,
+    "events": {
+      "PreToolUse": [
+        {
+          "matcher": "Bash",
+          "hooks": [
+            {
+              "type": "command",
+              "command": "__ZCODE_HOOK_SHIM__ plugin node scripts/hooks/pre-bash-dispatcher.js",
+              "timeout": 5,
+              "statusMessage": "ECC pre-bash-dispatcher"
+            }
+          ]
+        },
+        {
+          "matcher": "Write",
+          "hooks": [
+            {
+              "type": "command",
+              "command": "__ZCODE_HOOK_SHIM__ plugin node scripts/hooks/run-with-flags.js pre:write:doc-file-warning scripts/hooks/doc-file-warning.js standard,strict",
+              "timeout": 10,
+              "statusMessage": "ECC pre:write:doc-file-warning"
+            }
+          ]
+        },
+        {
+          "matcher": "Edit|Write",
+          "hooks": [
+            {
+              "type": "command",
+              "command": "__ZCODE_HOOK_SHIM__ plugin node scripts/hooks/run-with-flags.js pre:edit-write:suggest-compact scripts/hooks/suggest-compact.js standard,strict",
+              "timeout": 10,
+              "statusMessage": "ECC pre:edit-write:suggest-compact"
+            }
+          ]
+        },
+        {
+          "hooks": [
+            {
+              "type": "command",
+              "command": "__ZCODE_HOOK_SHIM__ plugin node scripts/hooks/run-with-flags.js pre:observe scripts/hooks/observe-runner.js standard,strict",
+              "timeout": 10,
+              "statusMessage": "ECC pre:observe"
+            }
+          ]
+        },
+        {
+          "matcher": "Bash|Write|Edit|MultiEdit",
+          "hooks": [
+            {
+              "type": "command",
+              "command": "__ZCODE_HOOK_SHIM__ plugin node scripts/hooks/run-with-flags.js pre:governance-capture scripts/hooks/governance-capture.js standard,strict",
+              "timeout": 10,
+              "statusMessage": "ECC pre:governance-capture"
+            }
+          ]
+        },
+        {
+          "matcher": "Write|Edit|MultiEdit",
+          "hooks": [
+            {
+              "type": "command",
+              "command": "__ZCODE_HOOK_SHIM__ plugin node scripts/hooks/run-with-flags.js pre:config-protection scripts/hooks/config-protection.js standard,strict",
+              "timeout": 5,
+              "statusMessage": "ECC pre:config-protection"
+            }
+          ]
+        },
+        {
+          "matcher": "^mcp__",
+          "hooks": [
+            {
+              "type": "command",
+              "command": "__ZCODE_HOOK_SHIM__ plugin node scripts/hooks/run-with-flags.js pre:mcp-health-check scripts/hooks/mcp-health-check.js standard,strict",
+              "timeout": 10,
+              "statusMessage": "ECC pre:mcp-health-check"
+            }
+          ]
+        },
+        {
+          "matcher": "Edit|Write|MultiEdit|NotebookEdit",
+          "hooks": [
+            {
+              "type": "command",
+              "command": "__ZCODE_HOOK_SHIM__ plugin node scripts/hooks/run-with-flags.js pre:edit-write:gateguard-fact-force scripts/hooks/gateguard-fact-force.js standard,strict",
+              "timeout": 5,
+              "statusMessage": "ECC pre:edit-write:gateguard-fact-force"
+            }
+          ]
+        },
+        {
+          "hooks": [
+            {
+              "type": "command",
+              "command": "__ZCODE_HOOK_SHIM__ plugin node scripts/hooks/run-with-flags.js pre:hookify-runtime scripts/hooks/hookify-runtime.js minimal,standard,strict",
+              "timeout": 10,
+              "statusMessage": "ECC pre:hookify-runtime"
+            }
+          ]
+        }
+      ],
+      "UserPromptSubmit": [
+        {
+          "hooks": [
+            {
+              "type": "command",
+              "command": "__ZCODE_HOOK_SHIM__ plugin node scripts/hooks/run-with-flags.js prompt:hookify-runtime scripts/hooks/hookify-runtime.js minimal,standard,strict",
+              "timeout": 10,
+              "statusMessage": "ECC prompt:hookify-runtime"
+            }
+          ]
+        },
+        {
+          "hooks": [
+            {
+              "type": "command",
+              "command": "__ZCODE_HOOK_SHIM__ plugin node scripts/hooks/run-with-flags.js user-prompt:context-gate scripts/hooks/context-gate.js standard,strict",
+              "timeout": 10,
+              "statusMessage": "ECC user-prompt:context-gate"
+            }
+          ]
+        }
+      ],
+      "SessionStart": [
+        {
+          "hooks": [
+            {
+              "type": "command",
+              "command": "__ZCODE_HOOK_SHIM__ plugin node scripts/hooks/session-start-bootstrap.js",
+              "timeout": 5,
+              "statusMessage": "ECC session-start-bootstrap"
+            }
+          ]
+        },
+        {
+          "hooks": [
+            {
+              "type": "command",
+              "command": "__ZCODE_HOOK_SHIM__ plugin node scripts/hooks/run-with-flags.js session-start:plan-canvas-sessions scripts/hooks/plan-canvas-sessions.js standard,strict",
+              "timeout": 10,
+              "statusMessage": "ECC session-start:plan-canvas-sessions"
+            }
+          ]
+        }
+      ],
+      "PostToolUse": [
+        {
+          "hooks": [
+            {
+              "type": "command",
+              "command": "__ZCODE_HOOK_SHIM__ direct posttooluse-dispatcher.js sync",
+              "timeout": 10,
+              "statusMessage": "ECC posttooluse-dispatcher"
+            }
+          ]
+        },
+        {
+          "hooks": [
+            {
+              "type": "command",
+              "command": "__ZCODE_HOOK_SHIM__ direct posttooluse-dispatcher.js async",
+              "timeout": 10,
+              "statusMessage": "ECC posttooluse-dispatcher"
+            }
+          ]
+        }
+      ],
+      "PostToolUseFailure": [
+        {
+          "matcher": "^mcp__",
+          "hooks": [
+            {
+              "type": "command",
+              "command": "__ZCODE_HOOK_SHIM__ plugin node scripts/hooks/run-with-flags.js post:mcp-health-check scripts/hooks/mcp-health-check.js standard,strict",
+              "timeout": 10,
+              "statusMessage": "ECC post:mcp-health-check"
+            }
+          ]
+        },
+        {
+          "matcher": "Skill",
+          "hooks": [
+            {
+              "type": "command",
+              "command": "__ZCODE_HOOK_SHIM__ plugin node scripts/hooks/run-with-flags.js post:skill:track scripts/hooks/skill-run-tracker.js standard,strict",
+              "timeout": 10,
+              "statusMessage": "ECC post:skill:track"
+            }
+          ]
+        }
+      ],
+      "Stop": [
+        {
+          "hooks": [
+            {
+              "type": "command",
+              "command": "__ZCODE_HOOK_SHIM__ lifecycle stop:hookify-runtime scripts/hooks/hookify-runtime.js minimal,standard,strict 10000",
+              "timeout": 10,
+              "statusMessage": "ECC stop:hookify-runtime"
+            }
+          ]
+        },
+        {
+          "hooks": [
+            {
+              "type": "command",
+              "command": "__ZCODE_HOOK_SHIM__ lifecycle stop:plan-canvas-pending scripts/hooks/plan-canvas-pending.js minimal,standard,strict 30000",
+              "timeout": 5,
+              "statusMessage": "ECC stop:plan-canvas-pending"
+            }
+          ]
+        },
+        {
+          "hooks": [
+            {
+              "type": "command",
+              "command": "__ZCODE_HOOK_SHIM__ lifecycle stop:format-typecheck scripts/hooks/stop-format-typecheck.js standard,strict 300000",
+              "timeout": 10,
+              "statusMessage": "ECC stop:format-typecheck"
+            }
+          ]
+        },
+        {
+          "hooks": [
+            {
+              "type": "command",
+              "command": "__ZCODE_HOOK_SHIM__ lifecycle stop:check-console-log scripts/hooks/check-console-log.js standard,strict 30000",
+              "timeout": 5,
+              "statusMessage": "ECC stop:check-console-log"
+            }
+          ]
+        },
+        {
+          "hooks": [
+            {
+              "type": "command",
+              "command": "__ZCODE_HOOK_SHIM__ lifecycle stop:session-end scripts/hooks/session-end.js minimal,standard,strict 30000",
+              "timeout": 10,
+              "statusMessage": "ECC stop:session-end"
+            }
+          ]
+        },
+        {
+          "hooks": [
+            {
+              "type": "command",
+              "command": "__ZCODE_HOOK_SHIM__ lifecycle stop:evaluate-session scripts/hooks/evaluate-session.js minimal,standard,strict 30000",
+              "timeout": 10,
+              "statusMessage": "ECC stop:evaluate-session"
+            }
+          ]
+        },
+        {
+          "hooks": [
+            {
+              "type": "command",
+              "command": "__ZCODE_HOOK_SHIM__ lifecycle stop:cost-tracker scripts/hooks/cost-tracker.js minimal,standard,strict 30000",
+              "timeout": 10,
+              "statusMessage": "ECC stop:cost-tracker"
+            }
+          ]
+        },
+        {
+          "hooks": [
+            {
+              "type": "command",
+              "command": "__ZCODE_HOOK_SHIM__ lifecycle stop:desktop-notify scripts/hooks/desktop-notify.js standard,strict 30000",
+              "timeout": 10,
+              "statusMessage": "ECC stop:desktop-notify"
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

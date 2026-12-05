@@ -1,0 +1,256 @@
+{
+  "handlers": [
+    {
+      "event": "PreToolUse",
+      "mcode_event": "PreToolUse",
+      "matcher_in": "Bash",
+      "matcher_out": "bash",
+      "mode": "plugin",
+      "timeout": 5,
+      "dropped_tools": []
+    },
+    {
+      "event": "PreToolUse",
+      "mcode_event": "PreToolUse",
+      "matcher_in": "Write",
+      "matcher_out": "write",
+      "mode": "plugin",
+      "timeout": 10,
+      "dropped_tools": []
+    },
+    {
+      "event": "PreToolUse",
+      "mcode_event": "PreToolUse",
+      "matcher_in": "Edit|Write",
+      "matcher_out": "edit|write",
+      "mode": "plugin",
+      "timeout": 10,
+      "dropped_tools": []
+    },
+    {
+      "event": "PreToolUse",
+      "mcode_event": "PreToolUse",
+      "matcher_in": ".*",
+      "matcher_out": null,
+      "mode": "plugin",
+      "timeout": 10,
+      "dropped_tools": []
+    },
+    {
+      "event": "PreToolUse",
+      "mcode_event": "PreToolUse",
+      "matcher_in": "Bash|PowerShell|Write|Edit|MultiEdit",
+      "matcher_out": "bash|write|edit",
+      "mode": "plugin",
+      "timeout": 10,
+      "dropped_tools": [
+        "PowerShell"
+      ]
+    },
+    {
+      "event": "PreToolUse",
+      "mcode_event": "PreToolUse",
+      "matcher_in": "Write|Edit|MultiEdit",
+      "matcher_out": "write|edit",
+      "mode": "plugin",
+      "timeout": 5,
+      "dropped_tools": []
+    },
+    {
+      "event": "PreToolUse",
+      "mcode_event": "PreToolUse",
+      "matcher_in": "^mcp__",
+      "matcher_out": "mcp_invoke",
+      "mode": "plugin",
+      "timeout": 10,
+      "dropped_tools": []
+    },
+    {
+      "event": "PreToolUse",
+      "mcode_event": "PreToolUse",
+      "matcher_in": "Edit|Write|MultiEdit|NotebookEdit",
+      "matcher_out": "edit|write",
+      "mode": "plugin",
+      "timeout": 5,
+      "dropped_tools": []
+    },
+    {
+      "event": "PreToolUse",
+      "mcode_event": "PreToolUse",
+      "matcher_in": ".*",
+      "matcher_out": null,
+      "mode": "plugin",
+      "timeout": 10,
+      "dropped_tools": []
+    },
+    {
+      "event": "UserPromptSubmit",
+      "mcode_event": "UserPromptSubmit",
+      "matcher_in": null,
+      "matcher_out": null,
+      "mode": "plugin",
+      "timeout": 10,
+      "dropped_tools": []
+    },
+    {
+      "event": "UserPromptSubmit",
+      "mcode_event": "UserPromptSubmit",
+      "matcher_in": null,
+      "matcher_out": null,
+      "mode": "plugin",
+      "timeout": 10,
+      "dropped_tools": []
+    },
+    {
+      "event": "PreCompact",
+      "mcode_event": "PreCompact",
+      "matcher_in": ".*",
+      "matcher_out": null,
+      "mode": "plugin",
+      "timeout": 10,
+      "dropped_tools": []
+    },
+    {
+      "event": "SessionStart",
+      "mcode_event": "SessionStart",
+      "matcher_in": ".*",
+      "matcher_out": null,
+      "mode": "plugin",
+      "timeout": 5,
+      "dropped_tools": []
+    },
+    {
+      "event": "SessionStart",
+      "mcode_event": "SessionStart",
+      "matcher_in": ".*",
+      "matcher_out": null,
+      "mode": "plugin",
+      "timeout": 10,
+      "dropped_tools": []
+    },
+    {
+      "event": "PostToolUse",
+      "mcode_event": "PostToolUse",
+      "matcher_in": ".*",
+      "matcher_out": null,
+      "mode": "direct",
+      "timeout": 10,
+      "dropped_tools": []
+    },
+    {
+      "event": "PostToolUse",
+      "mcode_event": "PostToolUse",
+      "matcher_in": ".*",
+      "matcher_out": null,
+      "mode": "direct",
+      "timeout": 10,
+      "dropped_tools": []
+    },
+    {
+      "event": "PostToolUseFailure",
+      "mcode_event": "PostToolUse",
+      "matcher_in": "^mcp__",
+      "matcher_out": "mcp_invoke",
+      "mode": "plugin",
+      "timeout": 10,
+      "dropped_tools": []
+    },
+    {
+      "event": "PostToolUseFailure",
+      "mcode_event": "PostToolUse",
+      "matcher_in": "Skill",
+      "matcher_out": "skill",
+      "mode": "plugin",
+      "timeout": 10,
+      "dropped_tools": []
+    },
+    {
+      "event": "Stop",
+      "mcode_event": "Stop",
+      "matcher_in": ".*",
+      "matcher_out": null,
+      "mode": "lifecycle",
+      "timeout": 10,
+      "dropped_tools": []
+    },
+    {
+      "event": "Stop",
+      "mcode_event": "Stop",
+      "matcher_in": ".*",
+      "matcher_out": null,
+      "mode": "lifecycle",
+      "timeout": 5,
+      "dropped_tools": []
+    },
+    {
+      "event": "Stop",
+      "mcode_event": "Stop",
+      "matcher_in": ".*",
+      "matcher_out": null,
+      "mode": "lifecycle",
+      "timeout": 10,
+      "dropped_tools": []
+    },
+    {
+      "event": "Stop",
+      "mcode_event": "Stop",
+      "matcher_in": ".*",
+      "matcher_out": null,
+      "mode": "lifecycle",
+      "timeout": 5,
+      "dropped_tools": []
+    },
+    {
+      "event": "Stop",
+      "mcode_event": "Stop",
+      "matcher_in": ".*",
+      "matcher_out": null,
+      "mode": "lifecycle",
+      "timeout": 10,
+      "dropped_tools": []
+    },
+    {
+      "event": "Stop",
+      "mcode_event": "Stop",
+      "matcher_in": ".*",
+      "matcher_out": null,
+      "mode": "lifecycle",
+      "timeout": 10,
+      "dropped_tools": []
+    },
+    {
+      "event": "Stop",
+      "mcode_event": "Stop",
+      "matcher_in": ".*",
+      "matcher_out": null,
+      "mode": "lifecycle",
+      "timeout": 10,
+      "dropped_tools": []
+    },
+    {
+      "event": "Stop",
+      "mcode_event": "Stop",
+      "matcher_in": ".*",
+      "matcher_out": null,
+      "mode": "lifecycle",
+      "timeout": 10,
+      "dropped_tools": []
+    },
+    {
+      "event": "SessionEnd",
+      "mcode_event": "SessionEnd",
+      "matcher_in": ".*",
+      "matcher_out": null,
+      "mode": "lifecycle",
+      "timeout": 2,
+      "dropped_tools": []
+    }
+  ],
+  "dropped": [
+    {
+      "event": "PreToolUse",
+      "reason": "PowerShell no existe en MCode",
+      "args": "node scripts/hooks/run-with-flags.js pre:powershell:gateguard-fact-force scripts/hooks/gateguard-fact-force.js standard,strict"
+    }
+  ]
+}

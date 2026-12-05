@@ -1,0 +1,44 @@
+# Proveedores MCP que el port conoce.
+#
+# La skill `mcp-on-demand` usa este registro para pedir un servidor MCP
+# concreto cuando una tarea lo necesita y todavia no esta configurado. Por
+# eso los datos van aqui y no en el cuerpo de la skill: son los mismos para
+# MiniMax Code y para ZCode, y se editan en un solo sitio.
+#
+# NO se guardan credenciales en este fichero. Los valores de autenticacion se
+# introducen en el navegador o en el cliente MCP, nunca aqui.
+
+context7:
+  name: context7
+  title: Context7 — documentacion actual de librerias
+  transport: streamable-http
+  url: https://mcp.context7.com/mcp
+  # oauth: el usuario inicia sesion en el navegador. No hace falta API key.
+  auth: oauth
+  docs: https://context7.com/docs/installation.md
+  setup: npx ctx7@latest setup
+  note: >-
+    Context7 da documentacion actualizada de librerias y frameworks. El
+    servidor remoto acepta OAuth en el navegador; la alternativa es una API
+    key, que se introduce en el cliente y no se guarda en este repo.
+  unlocks:
+    - documentation-lookup
+    - search-first
+    - mcp-server-patterns
+    - codehealth-mcp
+    - orch-pipeline
+    - laravel-plugin-discovery
+    - docs-lookup
+
+higgsfield:
+  name: higgsfield
+  title: Higgsfield — video, lip-sync y personajes
+  transport: streamable-http
+  url: https://mcp.higgsfield.ai/mcp
+  auth: oauth
+  docs: https://higgsfield.ai
+  setup: ""
+  note: >-
+    Ya configurado en MiniMax Code. Se documenta aqui para que el registro
+    este completo si se instala en otra maquina o en ZCode.
+  unlocks: []

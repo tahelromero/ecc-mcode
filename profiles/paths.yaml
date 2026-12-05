@@ -1,0 +1,29 @@
+# Rutas locales — configuracion que se versiona.
+#
+# Este fichero es la configuracion comun a todas las maquinas. Lo especifico
+# de cada maquina va en `paths.local.yaml`, que no se versiona (esta en el
+# .gitignore) porque contiene rutas absolutas.
+#
+# Claves disponibles:
+#
+#   ecc_root   Ruta del checkout de ECC.
+#
+#              Solo se necesita para REGENERAR el catalogo (`tools/build.sh`).
+#              Para instalar el catalogo ya generado no hace falta: el runtime
+#              de hooks va vendorizado en `vendor/ecc-runtime/`.
+#
+#              Si la dejas vacia, el build toma la ruta del entorno:
+#
+#                  ECC_ROOT=/ruta/a/ECC ./tools/build.sh
+#
+#   Para que el build la use, copia este fichero a `paths.local.yaml` y
+#   rellena la ruta:
+#
+#       cp profiles/paths.yaml profiles/paths.local.yaml
+#       $EDITOR profiles/paths.local.yaml
+#
+#   Comprobacion:
+#
+#       python3 tools/paths.py ecc_root --check
+
+ecc_root: ""
