@@ -105,7 +105,12 @@ if [ "$DO_ZCODE" = "1" ] && [ -d "$CATALOG/zcode" ]; then
 fi
 
 # ── Comprobacion ─────────────────────────────────────────────────────────────
-python3 tools/doctor.py --mcode "$MCODE_DIR" --zcode "$ZCODE_DIR" || true
+# Solo se comprueban las apps que se acaban de instalar: el doctor avisa de
+# lo que falte, y no tiene sentido quejarse de una app que no toca.
+DOCTOR_ARGS=()
+[ "$DO_MCODE" = "1" ] && DOCTOR_ARGS+=(--mcode "$MCODE_DIR")
+[ "$DO_ZCODE" = "1" ] && DOCTOR_ARGS+=(--zcode "$ZCODE_DIR")
+python3 tools/doctor.py "${DOCTOR_ARGS[@]}" || true
 
 cat <<'EOF'
 

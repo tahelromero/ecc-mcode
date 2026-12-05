@@ -64,6 +64,9 @@ if [ "$DO_MCODE" = "1" ]; then
     name="$(basename "$d")"
     wipe "$MCODE_DIR/skills/$name"
   done
+  # La skill de la politica MCP no viene del catalogo: la instala la propia
+  # politica, asi que se quita aqui para que la desinstalacion sea completa.
+  wipe "$MCODE_DIR/skills/mcp-on-demand"
   for d in "$CATALOG/mcode/specs"/*.md; do
     [ -f "$d" ] || continue
     name="$(basename "$d" .md)"
@@ -94,6 +97,7 @@ if [ "$DO_ZCODE" = "1" ] && [ -d "$CATALOG/zcode" ]; then
     [ -f "$f" ] || continue
     wipe "$ZCODE_DIR/agents/$(basename "$f")"
   done
+  wipe "$ZCODE_DIR/skills/mcp-on-demand"
   if [ -f "$ZCODE_DIR/cli/config.json" ]; then
     if [ "$DRY_RUN" = "1" ]; then
       echo "    (dry-run) restauraria el config.json sin hooks"
